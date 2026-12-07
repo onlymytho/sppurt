@@ -185,6 +185,8 @@ sppt crm cafe24 customers  # cafe24 회원목록 조회
   - `--explain` — SKU별 수량 기여 분해 (직접주문 vs 세트전개)
   - `--include-excluded` — 수동 제외 주문만 다시 포함 (취소·반품·미결제는 계속 제외)
 - `sppt report compare --by <dim> --period <period>` — 기간 대비 비교 분석
+- `sppt report pnl [--period <기간>] [--group-by year|quarter|month|week|day] [--channel <키>] [--all] [--json]` — 전체 합계와 기간별 손익 금액·매출 대비 비율. 기본 전체 기간·월별·최근 최대 6개 기간. 표에서 하위 계정은 `--expand`.
+- `sppt report pnl entries [--period <기간>] [--channel <키>] [--account <슬러그>] [--page N] [--limit N] [--json]` — 웹과 같은 손익 거래 내역. 기본 이번 달·25개. 기간은 `YYYY-MM` 또는 `YYYY-MM-DD~YYYY-MM-DD`로 지정할 수 있으며, 생성 경로·검색 등은 `sppt report pnl entries --help`로 확인.
 - `sppt report daily [--period N] [--top N]` — 일간 리포트
 - `sppt report weekly [--period N] [--top N]` — 주간 리포트
 - `sppt analytics cafe24 visitors [--period 7d] [--device total] [--format day] [--json]` — cafe24 방문자수 조회

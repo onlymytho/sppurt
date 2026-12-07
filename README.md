@@ -225,6 +225,9 @@ sppt settlement schedule                       # 입금 예정 스케줄
 ```sh
 sppt report revenue                                       # 오늘 전 채널 통합 매출
 sppt report revenue --period this-month                   # 이번 달 전 채널 통합 매출
+sppt report pnl                                         # 전체 합계와 월별 손익 금액·비율
+sppt report pnl --period '2026-10-01~2026-12-31' --json  # 지정 기간 손익 JSON
+sppt report pnl entries --period 2026-12 --page 2        # 손익 거래 내역 25개씩
 sppt report --by channel --period this-month            # 채널별 이번 달 매출
 sppt report --by sku --period 7d --metric margin        # SKU별 마진 순위
 sppt report --by category --period last-month --top 10  # 카테고리 TOP 10
