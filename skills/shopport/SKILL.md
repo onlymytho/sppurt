@@ -75,6 +75,16 @@ sppt settlement deposit <file.csv>   # 은행 입금 내역 CSV 임포트 (KB·�
 sppt settlement deposit delete --date YYYY-MM-DD --provider <입금처>  # 입금 내역 삭제
 ```
 
+## 금융 거래 및 홈택스
+
+활성 워크스페이스 구성원의 full 토큰으로 실행한다. 조회 명령은 저장된 자료를 읽는다. 기간은 한국 날짜 양 끝을 포함하며 기본 최근 30일이다. 공통으로 `--from YYYY-MM-DD --to YYYY-MM-DD`, `--search 검색어`, `--page N --limit N` 또는 `--all`, `--json`을 지원한다.
+
+- `sppt finance list [--kind deposit|withdrawal|approval|cancel] [--instrument ID]` — 계좌·카드 거래. JSON 금액 단위는 KRW 원, USD 센트.
+- `sppt finance exports [--currency USD]` — 수출실적
+- `sppt finance invoices [--direction sales|purchases] [--purpose 영수|청구]` — 전자세금계산서
+- `sppt finance sync bank|exports|invoices --from YYYY-MM-DD --to YYYY-MM-DD --dry-run [--json]` — 범위와 예상 요청 수·토큰 확인. 실제 수집 요청에만 `--dry-run`을 빼고 실행한다. 공급사 토큰이 사용될 수 있다. bank는 등록 계좌와 카드 전체, exports는 지정일을 포함한 월 전체, invoices는 매출·매입 모두 수집한다.
+- `sppt finance sync --id 작업ID [--json]` — 기존 작업 확인. 진행 중에는 5초마다 최대 5분간 확인한다. 결과가 불확실하면 새로 제출하지 않는다.
+
 ## 쿠폰
 
 ```bash
